@@ -13,14 +13,6 @@ const nextConfig: NextConfig = {
   // Partial prerendering from Cache Components is incompatible with a static
   // export. Partial Prefetching requires Cache Components, so it stays off too.
   cacheComponents: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
