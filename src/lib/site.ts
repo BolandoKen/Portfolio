@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 export const site = {
   name: "Jan Bolando",
   title: "Jan Bolando — Frontend Developer & Designer",
@@ -6,7 +8,7 @@ export const site = {
   role: "Frontend Developer & Designer",
   tagline: "Philippine-based. UI/UX. Creative.",
   email: "kenofficial2005@gmail.com",
-  portrait: "/images/profile.png",
+  portrait: withBasePath("/images/profile.png"),
 } as const;
 
 export const nav = [
@@ -17,7 +19,7 @@ export const nav = [
 
 export const logos = [
   { name: "Mata Technologies", src: null },
-  { name: "Kinote", src: "/images/kinote-logo.svg" },
+  { name: "Kinote", src: withBasePath("/images/kinote-logo.svg") },
   { name: "Malowas", src: null },
 ] as const;
 

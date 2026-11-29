@@ -4,6 +4,8 @@ import { CaseStudy } from "@/components/projects/case-study";
 import { ContactForm } from "@/components/home/contact-form";
 import { getProject, projects } from "@/lib/projects";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects
     .filter((project) => project.sections)
