@@ -36,3 +36,31 @@ These were read from the Figma file and intentionally left out of the CSS.
 - Wiring the navbar drop shadow.
 - Making the contact form send mail. It still only confirms on the page.
 - Creating Cursor skills.
+
+## Web Performance Optimization
+
+Created `.agents/skills/web-performance/SKILL.md` and ran a baseline audit + optimization pass.
+
+### Implemented Improvements
+
+- **Intent-based prefetching (`src/components/ui/intent-link.tsx`)**: Replaced default viewport prefetching on project cards (`featured-card.tsx`) and work-index project links (`work-index.tsx`) with `prefetch={false}` plus `router.prefetch(href)` on hover/focus.
+- **LCP & lazy image priority**:
+  - Removed `priority` from below-the-fold `FeaturedCard` image (`VirtualTours_Card_Laptop.webp`, 27 KB) so it lazy-loads natively and does not compete with the homepage hero LCP.
+  - Added `sizes="(max-width: 48rem) 100vw, 49.5rem"` to the homepage hero portrait (`hero.tsx`).
+  - Kept `priority` only on the above-the-fold hero image per route (`profile.png` on `/`, `VirtualTours_Hero_Laptop.webp` on `/projects/virtual-tours`).
+- **Deferred video loading & viewport playback (`src/components/ui/deferred-video.tsx`)**: Replaced eager `<video autoPlay>` in `case-study.tsx` with `IntersectionObserver`-gated loading (`preload="none"`, `rootMargin: "200px 0px"`) and viewport-based `play()` / `pause()` (`threshold: 0.15`), respecting `prefers-reduced-motion: reduce`.
+  - Defers ~9.2 MB (`Redesign_Demo.webm` 5.6 MB + `Interaction_Demo.webm` 3.6 MB) from the initial `/projects/virtual-tours` page-load waterfall until the user scrolls near those chapters.
+- **GPU-friendly animations & CLS prevention**: Scroll-triggered `<Reveal>` (`reveal.tsx`) and `.ease-up` (`globals.css`) animate only `opacity` and `transform`, with `aspect-ratio` containers and explicit image dimensions preventing layout shift.
+
+### Before / After Measurements
+
+- **Static export (`out/` & `out/_next/static/`)**: `13M` / `1.2M` before → `14M` / `1.3M` after (small JS/CSS additions for `Reveal`, `IntentLink`, `DeferredVideo`).
+- **Eager video payload on `/projects/virtual-tours` initial load**: `9.2 MB` (`Redesign_Demo.webm` + `Interaction_Demo.webm`) → `0 B` until scrolled within `200px` of the viewport.
+- **Verification**: `npm run lint` (0 errors; 7 pre-existing warnings in `legacy/`), `npx tsc --noEmit` (0 errors), and `npm run build` (5/5 static pages generated) all pass.
+
+### Unresolved Bottlenecks
+
+- **Homepage hero portrait (`public/images/profile.png`)**: `1.2 MB` (`1280×1280` PNG). Converting to WebP is blocked locally (`cwebp` is not installed and Homebrew `ffmpeg` lacks `libwebp`). Converting to WebP or resizing to `~800px` wide will substantially improve homepage LCP.
+- **Case study video bitrates**: `Redesign_Demo.webm` (`5.6 MB`) and `Interaction_Demo.webm` (`3.6 MB`) are deferred off initial load, but re-encoding at lower bitrate/resolution will improve playback startup on slower connections.
+- **Browser caching**: GitHub Pages `output: "export"` does not support custom HTTP response headers; static `/public` assets rely on GitHub Pages' default 10-minute `Cache-Control`, while `/_next/static/*` assets remain content-hashed.
+- **Lighthouse / Core Web Vitals run**: `lighthouse` CLI is not installed and Chrome remote debugging was unavailable in this session, so live Lighthouse / CWV scores should be recorded in Chrome DevTools or PageSpeed Insights after deployment.

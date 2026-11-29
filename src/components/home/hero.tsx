@@ -18,6 +18,7 @@ export function Hero() {
           alt={`Portrait of ${site.name}`}
           width={792}
           height={749}
+          sizes="(max-width: 48rem) 100vw, 49.5rem"
           priority
           className={`${styles.portrait} ease-up`}
         />

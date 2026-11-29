@@ -6,6 +6,7 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import type { Project, CaseStudySection, MediaPlaceholderType } from "@/data/projects";
 import { withBasePath } from "@/lib/base-path";
 import { useActiveSection } from "@/lib/use-active-section";
+import { DeferredVideo } from "@/components/ui/deferred-video";
 import { Reveal } from "@/components/ui/reveal";
 import layout from "@/styles/layout.module.css";
 import styles from "./case-study.module.css";
@@ -53,13 +54,9 @@ function MediaPlaceholder({
     return (
       <div className={styles.mediaFrame}>
         {isVideo ? (
-          <video
+          <DeferredVideo
             src={withBasePath(src)}
-            aria-label={alt ?? label}
-            autoPlay
-            loop
-            muted
-            playsInline
+            ariaLabel={alt ?? label}
             className={styles.mediaAsset}
           />
         ) : (

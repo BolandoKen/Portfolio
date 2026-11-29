@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { categories } from "@/data/projects";
 import { projectsByCategory } from "@/lib/projects";
 import { useActiveSection } from "@/lib/use-active-section";
+import { IntentLink } from "@/components/ui/intent-link";
 import { Reveal } from "@/components/ui/reveal";
 import { FeaturedCard } from "./featured-card";
 import layout from "@/styles/layout.module.css";
@@ -27,13 +27,13 @@ export function WorkIndex() {
                   return (
                     <li key={project.slug}>
                       {project.sections ? (
-                        <Link
+                        <IntentLink
                           href={`/projects/${project.slug}`}
                           aria-current={isActive ? "true" : undefined}
                           className={`index-item ${styles.link} ${isActive ? styles.active : ""}`}
                         >
                           {project.title}
-                        </Link>
+                        </IntentLink>
                       ) : (
                         <span
                           aria-current={isActive ? "true" : undefined}
@@ -98,12 +98,12 @@ export function WorkIndex() {
 
             return (
               <Reveal key={project.slug} id={project.slug} className={styles.cardAnchor}>
-                <Link
+                <IntentLink
                   href={`/projects/${project.slug}`}
                   className={styles.cardLink}
                 >
                   {card}
-                </Link>
+                </IntentLink>
               </Reveal>
             );
           })}

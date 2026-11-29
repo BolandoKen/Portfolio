@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { IntentLink } from "@/components/ui/intent-link";
 import { withBasePath } from "@/lib/base-path";
 import type { Project } from "@/data/projects";
 import styles from "./featured-card.module.css";
@@ -13,7 +13,7 @@ export function FeaturedCard({ project }: FeaturedCardProps) {
   const headline = project.cardHeadline ?? project.title;
 
   return (
-    <Link
+    <IntentLink
       id={project.slug}
       href={`/projects/${project.slug}`}
       className={styles.link}
@@ -39,11 +39,10 @@ export function FeaturedCard({ project }: FeaturedCardProps) {
               fill
               sizes="(max-width: 48rem) 90vw, 45vw"
               className={styles.image}
-              priority
             />
           </div>
         )}
       </article>
-    </Link>
+    </IntentLink>
   );
 }
