@@ -5,7 +5,7 @@
   justify-content: center;
   gap: 3rem;
   margin: 0;
-  padding-block: 6rem;
+  padding-block: 2.5rem;
   list-style: none;
 }
 
@@ -15,5 +15,5 @@
 
 .logo {
   width: auto;
-  height: 2rem;
+  height: 2.75rem;
 }

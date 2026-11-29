@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { categories } from "@/data/projects";
 import { projectsByCategory } from "@/lib/projects";
 import { useActiveSection } from "@/lib/use-active-section";
+import { Reveal } from "@/components/ui/reveal";
 import { FeaturedCard } from "./featured-card";
 import layout from "@/styles/layout.module.css";
 import styles from "./work-index.module.css";
@@ -16,7 +17,7 @@ export function WorkIndex() {
   return (
     <section id="work" className={`${layout.section} ${styles.section}`}>
       <div className={`${layout.container} ${styles.layout}`}>
-        <aside className={styles.sidebar}>
+        <Reveal as="aside" className={styles.sidebar}>
           {categories.map((category) => (
             <div key={category} className={styles.group}>
               <h2 className="label">{category}</h2>
@@ -47,7 +48,7 @@ export function WorkIndex() {
               </ul>
             </div>
           ))}
-        </aside>
+            </Reveal>
         <div className={styles.cards}>
           {caseStudies.map((project) => {
             const isInteractive = Boolean(project.sections);
@@ -55,9 +56,9 @@ export function WorkIndex() {
             // Virtual Tours gets its own featured layout
             if (project.cardImage) {
               return (
-                <div key={project.slug} className={styles.cardAnchor}>
+                <Reveal key={project.slug} className={styles.cardAnchor}>
                   <FeaturedCard project={project} />
-                </div>
+                </Reveal>
               );
             }
 
@@ -89,21 +90,21 @@ export function WorkIndex() {
 
             if (!isInteractive) {
               return (
-                <div key={project.slug} id={project.slug} className={styles.cardAnchor}>
+                <Reveal key={project.slug} id={project.slug} className={styles.cardAnchor}>
                   {card}
-                </div>
+                </Reveal>
               );
             }
 
             return (
-              <Link
-                key={project.slug}
-                id={project.slug}
-                href={`/projects/${project.slug}`}
-                className={`${styles.cardLink} ${styles.cardAnchor}`}
-              >
-                {card}
-              </Link>
+              <Reveal key={project.slug} id={project.slug} className={styles.cardAnchor}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className={styles.cardLink}
+                >
+                  {card}
+                </Link>
+              </Reveal>
             );
           })}
         </div>

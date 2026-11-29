@@ -10,6 +10,7 @@
 
 .copy {
   max-width: 57.25rem;
+  animation-delay: 80ms;
 }
 
 .copy h1 {
@@ -27,6 +28,7 @@
   height: auto;
   border-radius: 0;
   object-fit: cover;
+  animation-delay: 160ms;
 }
 
 @media (min-width: 48rem) {

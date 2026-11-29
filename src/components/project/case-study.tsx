@@ -6,6 +6,7 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import type { Project, CaseStudySection, MediaPlaceholderType } from "@/data/projects";
 import { withBasePath } from "@/lib/base-path";
 import { useActiveSection } from "@/lib/use-active-section";
+import { Reveal } from "@/components/ui/reveal";
 import layout from "@/styles/layout.module.css";
 import styles from "./case-study.module.css";
 
@@ -38,8 +39,8 @@ function MediaPlaceholder({
             key={tech.label}
             src={withBasePath(tech.src)}
             alt={tech.label}
-            width={64}
-            height={64}
+            width={80}
+            height={80}
             className={styles.techLogo}
           />
         ))}
@@ -107,7 +108,7 @@ function ProjectGoals({ section }: { section: CaseStudySection }) {
 
 function SectionBlock({ section }: { section: CaseStudySection }) {
   return (
-    <section id={section.id} className={styles.block}>
+    <Reveal as="section" id={section.id} className={styles.block}>
       <p className={`body-small ${styles.eyebrow}`}>{section.eyebrow}</p>
       <h3 className={`h1 ${styles.blockTitle}`}>{section.title}</h3>
       <p className={`body-small ${styles.copy}`}>{section.body}</p>
@@ -152,7 +153,7 @@ function SectionBlock({ section }: { section: CaseStudySection }) {
           label={section.mediaLabel}
         />
       )}
-    </section>
+    </Reveal>
   );
 }
 
@@ -172,7 +173,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <span>Back to Work</span>
           </Link>
 
-          <header className={styles.heroText}>
+          <header className={`${styles.heroText} ease-up`}>
             <p className={`body-small ${styles.eyebrow}`}>{project.category}</p>
             <h1 className={`hero ${styles.heroHeadline}`}>
               {project.cardHeadline ?? project.title}
@@ -181,7 +182,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </header>
 
           {project.heroImage && (
-            <div className={styles.heroMedia}>
+            <div className={`${styles.heroMedia} ease-up`}>
               <Image
                 src={withBasePath(project.heroImage)}
                 alt={`${project.title} hero mockup`}
@@ -199,7 +200,7 @@ export function CaseStudy({ project }: { project: Project }) {
       <div className={`${layout.section} ${styles.bodySection}`}>
         <div className={`${layout.container} ${styles.layout}`}>
           {/* Sidebar */}
-          <aside className={styles.sidebar}>
+          <Reveal as="aside" className={styles.sidebar} delay={100}>
             <Link href="/#work" className={`body-small ${styles.backLink}`}>
               <ArrowLeftIcon width={18} height={18} aria-hidden="true" />
               <span>Back</span>
@@ -222,7 +223,7 @@ export function CaseStudy({ project }: { project: Project }) {
                 );
               })}
             </ul>
-          </aside>
+          </Reveal>
 
           {/* Content */}
           <div className={styles.content}>

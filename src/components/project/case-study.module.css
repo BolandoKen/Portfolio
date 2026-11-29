@@ -32,6 +32,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  animation-delay: 150ms;
 }
 
 .heroImage {
@@ -276,13 +277,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
   margin-top: 1.75rem;
 }
 
 .techLogo {
   width: auto;
-  height: 3.5rem;
+  height: 4.5rem;
   object-fit: contain;
 }
 

@@ -41,7 +41,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ease-up`}>
       <div className={`${layout.container} ${styles.bar}`}>
         <nav aria-label="Primary" className={styles.desktopNav}>
           <NavLinks />

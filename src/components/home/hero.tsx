@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section className={layout.section}>
       <div className={`${layout.container} ${styles.inner}`}>
-        <div className={styles.copy}>
+        <div className={`${styles.copy} ease-up`}>
           <h1 className="hero">
             {site.name} is a {site.role}
           </h1>
@@ -19,7 +19,7 @@ export function Hero() {
           width={792}
           height={749}
           priority
-          className={styles.portrait}
+          className={`${styles.portrait} ease-up`}
         />
       </div>
     </section>

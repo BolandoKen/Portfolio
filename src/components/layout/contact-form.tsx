@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { socials } from "@/data/site";
+import { Reveal } from "@/components/ui/reveal";
 import layout from "@/styles/layout.module.css";
 import styles from "./contact-form.module.css";
 
@@ -15,7 +16,7 @@ export function ContactForm() {
 
   return (
     <section id="contact" className={`${layout.section} ${styles.section}`}>
-      <div className={`${layout.container} ${styles.inner}`}>
+      <Reveal className={`${layout.container} ${styles.inner}`}>
         <h2 className="display">Want to get in touch?</h2>
         <form onSubmit={handleSubmit} className={styles.form}>
           <label className={`body-small ${styles.field}`}>
@@ -70,7 +71,7 @@ export function ContactForm() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }
