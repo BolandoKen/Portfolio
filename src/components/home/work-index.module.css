@@ -34,21 +34,12 @@
 .link {
   display: inline-block;
   color: var(--color-grey);
-  transition:
-    color 150ms ease,
-    padding-left 150ms ease,
-    border-color 150ms ease;
-  border-left: 2px solid transparent;
+  transition: color 150ms ease;
 }
 
 .link:hover,
 .active {
   color: var(--color-text-primary);
-}
-
-.active {
-  padding-left: 0.625rem;
-  border-left-color: var(--color-text-primary);
 }
 
 .cardAnchor {

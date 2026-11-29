@@ -24,34 +24,19 @@ export type Project = {
   cardHeadline?: string;
   /** Image shown in the featured card mockup slot. Path relative to /public. */
   cardImage?: string;
+  /** Image shown in the case study hero. Path relative to /public. */
+  heroImage?: string;
   sections?: CaseStudySection[];
 };
 
 export const projects: Project[] = [
-  {
-    slug: "badian-circuit-map",
-    title: "Badian Circuit Map",
-    category: "Case Study",
-    summary: "Case study coming next.",
-  },
-  {
-    slug: "registar-odr",
-    title: "Registar-ODR",
-    category: "Case Study",
-    summary: "Case study coming next.",
-  },
-  {
-    slug: "orderoo",
-    title: "Orderoo",
-    category: "Case Study",
-    summary: "Case study coming next.",
-  },
   {
     slug: "virtual-tours",
     title: "Virtual Tours",
     category: "Case Study",
     cardHeadline: "Making Every Space Explorable From Anywhere.",
     cardImage: "/images/VirtualTours_Card_Laptop.webp",
+    heroImage: "/images/VirtualTours_Hero_Laptop.webp",
     summary:
       "A website redesign focused on a more immersive and refined digital experience.",
     sections: [
@@ -108,6 +93,24 @@ export const projects: Project[] = [
         body: "Working on Virtual Tours pushed me to explore interaction techniques I hadn't implemented before, particularly layered parallax and motion-driven interfaces. Completing the project within two weeks strengthened my ability to translate visual concepts into functional experiences. One area I'd revisit is the mobile experience, which wasn't completed within the original timeline.",
       },
     ],
+  },
+  {
+    slug: "badian-circuit-map",
+    title: "Badian Circuit Map",
+    category: "Case Study",
+    summary: "Case study coming next.",
+  },
+  {
+    slug: "registar-odr",
+    title: "Registar-ODR",
+    category: "Case Study",
+    summary: "Case study coming next.",
+  },
+  {
+    slug: "orderoo",
+    title: "Orderoo",
+    category: "Case Study",
+    summary: "Case study coming next.",
   },
   {
     slug: "simple-student-request-system",

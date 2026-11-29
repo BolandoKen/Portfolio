@@ -1,3 +1,50 @@
+/* ─── Hero section ──────────────────────────────────────── */
+.heroWrapper {
+  padding-bottom: 0;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-block: 4rem 0;
+}
+
+/* Mobile: left-aligned */
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.heroHeadline {
+  margin: 0.75rem 0 0;
+}
+
+.heroSummary {
+  margin: 1rem 0 0;
+  color: var(--color-grey);
+  max-width: 36rem;
+}
+
+.heroMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.heroImage {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* ─── Body (sidebar + content) ──────────────────────────── */
+.bodySection {
+  padding-top: 0;
+}
+
+/* ─── Layout ────────────────────────────────────────────── */
 .layout {
   display: grid;
   gap: 4rem;
@@ -54,11 +101,7 @@
 
 .link {
   display: inline-block;
-  border-left: 2px solid transparent;
-  transition:
-    color 150ms ease,
-    padding-left 150ms ease,
-    border-color 150ms ease;
+  transition: color 150ms ease;
 }
 
 .link,
@@ -71,11 +114,6 @@
 .link:hover,
 .active {
   color: var(--color-text-primary);
-}
-
-.active {
-  padding-left: 0.625rem;
-  border-left-color: var(--color-text-primary);
 }
 
 .content {
@@ -133,5 +171,15 @@
 
   .mobileBackLink {
     display: none;
+  }
+
+  /* Desktop: center the hero text */
+  .heroText {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroSummary {
+    max-width: 44rem;
   }
 }
