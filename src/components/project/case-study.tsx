@@ -3,11 +3,114 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import type { Project } from "@/data/projects";
+import type { Project, CaseStudySection, MediaPlaceholderType } from "@/data/projects";
 import { withBasePath } from "@/lib/base-path";
 import { useActiveSection } from "@/lib/use-active-section";
 import layout from "@/styles/layout.module.css";
 import styles from "./case-study.module.css";
+
+// ─── Media placeholder ───────────────────────────────────────
+
+const TECH_STACK = [
+  { label: "Figma", abbr: "Fg" },
+  { label: "Next.js", abbr: "Nx" },
+  { label: "TypeScript", abbr: "TS" },
+  { label: "CSS", abbr: "CSS" },
+  { label: "Motion", abbr: "M" },
+];
+
+function MediaPlaceholder({ type, label }: { type?: MediaPlaceholderType; label?: string }) {
+  if (type === "tech-stack") {
+    return (
+      <div className={styles.techStack}>
+        {TECH_STACK.map((tech) => (
+          <div key={tech.label} className={styles.techBadge} title={tech.label}>
+            <span className={`caption ${styles.techAbbr}`}>{tech.abbr}</span>
+            <span className={`caption ${styles.techLabel}`}>{tech.label}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  const aspectClass =
+    type === "final"
+      ? styles.mediaCardWide
+      : styles.mediaCard;
+
+  return (
+    <div className={`${aspectClass}`} aria-hidden="true">
+      <span className="caption">{label ?? type}</span>
+    </div>
+  );
+}
+
+// ─── Project goals grid ──────────────────────────────────────
+
+function ProjectGoals({ section }: { section: CaseStudySection }) {
+  if (!section.goals?.length) return null;
+  return (
+    <div className={styles.goalsGrid}>
+      {section.goals.map((goal) => (
+        <div key={goal.title} className={styles.goalCard}>
+          <p className={`body-small ${styles.goalNumber}`}>{goal.number}</p>
+          <h4 className={`h2 ${styles.goalTitle}`}>{goal.title}</h4>
+          <p className={`body-small ${styles.goalBody}`}>{goal.body}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ─── Single section block ────────────────────────────────────
+
+function SectionBlock({ section }: { section: CaseStudySection }) {
+  return (
+    <section id={section.id} className={styles.block}>
+      <p className={`body-small ${styles.eyebrow}`}>{section.eyebrow}</p>
+      <h3 className={`h1 ${styles.blockTitle}`}>{section.title}</h3>
+      <p className={`body-small ${styles.copy}`}>{section.body}</p>
+
+      {/* Optional goals grid (Overview) */}
+      {section.goals && (
+        <>
+          <h4 className={`h2 ${styles.goalsHeading}`}>Project Goals</h4>
+          <ProjectGoals section={section} />
+        </>
+      )}
+
+      {/* Optional role + responsibilities (Overview) */}
+      {section.role && (
+        <>
+          <h4 className={`h2 ${styles.roleHeading}`}>My Role</h4>
+          <p className={`body-small ${styles.copy}`}>{section.role}</p>
+        </>
+      )}
+
+      {section.responsibilities && (
+        <>
+          <p className={`body-small ${styles.responsibilitiesLabel}`}>
+            My responsibilities included:
+          </p>
+          <ul className={styles.responsibilities}>
+            {section.responsibilities.map((item) => (
+              <li key={item} className={`body-small ${styles.responsibilityItem}`}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {/* Media placeholder */}
+      {(section.mediaType || section.mediaLabel) && (
+        <MediaPlaceholder type={section.mediaType} label={section.mediaLabel} />
+      )}
+    </section>
+  );
+}
+
+// ─── Case study root ─────────────────────────────────────────
 
 export function CaseStudy({ project }: { project: Project }) {
   const sections = project.sections ?? [];
@@ -15,7 +118,7 @@ export function CaseStudy({ project }: { project: Project }) {
 
   return (
     <article>
-      {/* ── Hero ────────────────────────────────────────── */}
+      {/* ── Hero ──────────────────────────────────────── */}
       <div className={`${layout.section} ${styles.heroWrapper}`}>
         <div className={`${layout.container} ${styles.heroInner}`}>
           <Link href="/#work" className={`body-small ${styles.mobileBackLink}`}>
@@ -23,7 +126,6 @@ export function CaseStudy({ project }: { project: Project }) {
             <span>Back to Work</span>
           </Link>
 
-          {/* text block */}
           <header className={styles.heroText}>
             <p className={`body-small ${styles.eyebrow}`}>{project.category}</p>
             <h1 className={`hero ${styles.heroHeadline}`}>
@@ -32,7 +134,6 @@ export function CaseStudy({ project }: { project: Project }) {
             <p className={`body ${styles.heroSummary}`}>{project.summary}</p>
           </header>
 
-          {/* hero image */}
           {project.heroImage && (
             <div className={styles.heroMedia}>
               <Image
@@ -48,9 +149,10 @@ export function CaseStudy({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* ── Body (sidebar + sections) ────────────────────── */}
+      {/* ── Body ──────────────────────────────────────── */}
       <div className={`${layout.section} ${styles.bodySection}`}>
         <div className={`${layout.container} ${styles.layout}`}>
+          {/* Sidebar */}
           <aside className={styles.sidebar}>
             <Link href="/#work" className={`body-small ${styles.backLink}`}>
               <ArrowLeftIcon width={18} height={18} aria-hidden="true" />
@@ -76,18 +178,10 @@ export function CaseStudy({ project }: { project: Project }) {
             </ul>
           </aside>
 
+          {/* Content */}
           <div className={styles.content}>
             {sections.map((section) => (
-              <section key={section.id} id={section.id} className={styles.block}>
-                <p className={`body-small ${styles.eyebrow}`}>{section.eyebrow}</p>
-                <h3 className={`h1 ${styles.blockTitle}`}>{section.title}</h3>
-                <p className={`body-small ${styles.copy}`}>{section.body}</p>
-                {section.mediaLabel && (
-                  <div className={styles.mediaCard} aria-hidden="true">
-                    <span className="caption">{section.mediaLabel}</span>
-                  </div>
-                )}
-              </section>
+              <SectionBlock key={section.id} section={section} />
             ))}
           </div>
         </div>

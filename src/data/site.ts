@@ -27,7 +27,6 @@ export const nav: readonly NavItem[] = [
 export const logos = [
   { name: "Mata Technologies", src: withBasePath("/images/Logo/MataTechnologies_Logo.svg") },
   { name: "Kinote", src: withBasePath("/images/Logo/Kinote_Text_Logo_Horizontal.svg") },
-  { name: "Malowas", src: null },
 ] as const;
 
 export type AboutBlock = {
