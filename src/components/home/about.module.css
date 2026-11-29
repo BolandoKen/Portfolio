@@ -1,6 +1,6 @@
 .section {
   scroll-margin-top: 6rem;
-  padding-block: 6rem;
+  padding-bottom: 6rem;
 }
 
 .grid {
@@ -11,7 +11,7 @@
 .column {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 8rem;
 }
 
 /* Mobile: center all article content */
