@@ -5,7 +5,7 @@ import styles from "./hero.module.css";
 
 export function Hero() {
   return (
-    <section className={layout.section}>
+    <section className={`${layout.section} ${styles.section}`}>
       <div className={`${layout.container} ${styles.inner}`}>
         <div className={`${styles.copy} ease-up`}>
           <h1 className="hero">
