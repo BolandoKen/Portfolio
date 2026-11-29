@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { categories } from "@/data/projects";
 import { projectsByCategory } from "@/lib/projects";
 import { useActiveSection } from "@/lib/use-active-section";
+import { FeaturedCard } from "./featured-card";
 import layout from "@/styles/layout.module.css";
 import styles from "./work-index.module.css";
 
@@ -50,6 +51,16 @@ export function WorkIndex() {
         <div className={styles.cards}>
           {caseStudies.map((project) => {
             const isInteractive = Boolean(project.sections);
+
+            // Virtual Tours gets its own featured layout
+            if (project.cardImage) {
+              return (
+                <div key={project.slug} className={styles.cardAnchor}>
+                  <FeaturedCard project={project} />
+                </div>
+              );
+            }
+
             const card = (
               <article className={styles.card}>
                 <div className={styles.cardHeader}>

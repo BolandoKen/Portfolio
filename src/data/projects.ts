@@ -20,6 +20,10 @@ export type Project = {
   title: string;
   category: ProjectCategory;
   summary: string;
+  /** Headline shown on the featured card instead of the project title. */
+  cardHeadline?: string;
+  /** Image shown in the featured card mockup slot. Path relative to /public. */
+  cardImage?: string;
   sections?: CaseStudySection[];
 };
 
@@ -46,6 +50,8 @@ export const projects: Project[] = [
     slug: "virtual-tours",
     title: "Virtual Tours",
     category: "Case Study",
+    cardHeadline: "Making Every Space Explorable From Anywhere.",
+    cardImage: "/images/VirtualTours_Card_Laptop.webp",
     summary:
       "A website redesign focused on a more immersive and refined digital experience.",
     sections: [
