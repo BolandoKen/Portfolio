@@ -19,7 +19,17 @@ const TECH_STACK = [
   { label: "Motion", src: "/images/Logo/FramerMotion_Logo.svg" },
 ];
 
-function MediaPlaceholder({ type, label }: { type?: MediaPlaceholderType; label?: string }) {
+function MediaPlaceholder({
+  type,
+  src,
+  alt,
+  label,
+}: {
+  type?: MediaPlaceholderType;
+  src?: string;
+  alt?: string;
+  label?: string;
+}) {
   if (type === "tech-stack") {
     return (
       <div className={styles.techStack}>
@@ -33,6 +43,33 @@ function MediaPlaceholder({ type, label }: { type?: MediaPlaceholderType; label?
             className={styles.techLogo}
           />
         ))}
+      </div>
+    );
+  }
+
+  if (src) {
+    const isVideo = src.endsWith(".webm") || src.endsWith(".mp4");
+    return (
+      <div className={styles.mediaFrame}>
+        {isVideo ? (
+          <video
+            src={withBasePath(src)}
+            aria-label={alt ?? label}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className={styles.mediaAsset}
+          />
+        ) : (
+          <Image
+            src={withBasePath(src)}
+            alt={alt ?? label ?? ""}
+            fill
+            sizes="(max-width: 48rem) 100vw, 49.5rem"
+            className={styles.mediaAsset}
+          />
+        )}
       </div>
     );
   }
@@ -106,9 +143,14 @@ function SectionBlock({ section }: { section: CaseStudySection }) {
         </>
       )}
 
-      {/* Media placeholder */}
-      {(section.mediaType || section.mediaLabel) && (
-        <MediaPlaceholder type={section.mediaType} label={section.mediaLabel} />
+      {/* Media showcase or placeholder */}
+      {(section.mediaSrc || section.mediaType || section.mediaLabel) && (
+        <MediaPlaceholder
+          type={section.mediaType}
+          src={section.mediaSrc}
+          alt={section.mediaAlt}
+          label={section.mediaLabel}
+        />
       )}
     </section>
   );

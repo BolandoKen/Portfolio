@@ -44,6 +44,10 @@ export type CaseStudySection = {
   responsibilities?: string[];
   /** Drives a media placeholder block below the section copy. */
   mediaType?: MediaPlaceholderType;
+  /** Path relative to /public for a showcase image or .webm/.mp4 video. */
+  mediaSrc?: string;
+  /** Accessible description for showcase media. */
+  mediaAlt?: string;
   /** Fallback label used when mediaType is absent. */
   mediaLabel?: string;
 };
@@ -125,6 +129,8 @@ export const projects: Project[] = [
         title: "A Cohesive Experience Across Every Page.",
         body: "The redesign retained the website's core structure while reworking its visual presentation and overall experience. Each page was designed to feel more cohesive, with clearer content hierarchy, refined layouts, and a consistent visual language across Home, About, Services, and Contact.",
         mediaType: "redesign",
+        mediaSrc: "/images/Video/Redesign_Demo.webm",
+        mediaAlt: "Virtual Tours redesigned pages walkthrough",
       },
       {
         id: "interaction",
@@ -132,6 +138,8 @@ export const projects: Project[] = [
         title: "Bringing Depth and Movement to the Interface.",
         body: "The hero sections feature a mouse-responsive parallax effect, where background, text, and foreground layers move at different speeds. Combined with animated backgrounds, adaptive navigation, and hover interactions, these details bring more depth and responsiveness to the interface.",
         mediaType: "interaction",
+        mediaSrc: "/images/Video/Interaction_Demo.webm",
+        mediaAlt: "Virtual Tours parallax and interaction demo",
       },
       {
         id: "development",
@@ -146,6 +154,8 @@ export const projects: Project[] = [
         title: "A New Digital Presence.",
         body: "The redesigned website was deployed through Netlify and made publicly accessible. It brought together a more cohesive visual identity, refined layouts, and interactive elements to better represent the company's services.",
         mediaType: "final",
+        mediaSrc: "/images/Final_Design.webp",
+        mediaAlt: "Virtual Tours final website experience on laptop",
       },
       {
         id: "reflection",
