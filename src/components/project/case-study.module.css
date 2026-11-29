@@ -97,8 +97,18 @@
   flex-direction: column;
   gap: 0.5rem;
   margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
+  padding: 0 0 0 1.25rem;
+  list-style: disc;
+  color: var(--color-grey);
+}
+
+.list li {
+  transition: color 150ms ease;
+}
+
+.list li:has(.active),
+.list li:has(.link:hover) {
+  color: var(--color-text-primary);
 }
 
 .link {
