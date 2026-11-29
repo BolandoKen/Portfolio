@@ -12,11 +12,11 @@ import styles from "./case-study.module.css";
 // ─── Media placeholder ───────────────────────────────────────
 
 const TECH_STACK = [
-  { label: "Figma", abbr: "Fg" },
-  { label: "Next.js", abbr: "Nx" },
-  { label: "TypeScript", abbr: "TS" },
-  { label: "CSS", abbr: "CSS" },
-  { label: "Motion", abbr: "M" },
+  { label: "Figma", src: "/images/Logo/Figma_Logo.svg" },
+  { label: "Next.js", src: "/images/Logo/Next.js_Logo.svg" },
+  { label: "TypeScript", src: "/images/Logo/Typescript_Logo.svg" },
+  { label: "CSS", src: "/images/Logo/CSS_Logo.svg" },
+  { label: "Motion", src: "/images/Logo/FramerMotion_Logo.svg" },
 ];
 
 function MediaPlaceholder({ type, label }: { type?: MediaPlaceholderType; label?: string }) {
@@ -24,10 +24,14 @@ function MediaPlaceholder({ type, label }: { type?: MediaPlaceholderType; label?
     return (
       <div className={styles.techStack}>
         {TECH_STACK.map((tech) => (
-          <div key={tech.label} className={styles.techBadge} title={tech.label}>
-            <span className={`caption ${styles.techAbbr}`}>{tech.abbr}</span>
-            <span className={`caption ${styles.techLabel}`}>{tech.label}</span>
-          </div>
+          <Image
+            key={tech.label}
+            src={withBasePath(tech.src)}
+            alt={tech.label}
+            width={64}
+            height={64}
+            className={styles.techLogo}
+          />
         ))}
       </div>
     );
