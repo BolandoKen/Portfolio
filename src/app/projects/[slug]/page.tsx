@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/projects/case-study";
-import { ContactForm } from "@/components/home/contact-form";
-import { getProject, projects } from "@/lib/projects";
+import { CaseStudy } from "@/components/project/case-study";
+import { ContactForm } from "@/components/layout/contact-form";
+import { projects } from "@/data/projects";
+import { getProject } from "@/lib/projects";
 
 export const dynamicParams = false;
 

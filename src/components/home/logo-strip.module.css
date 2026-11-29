@@ -1,0 +1,23 @@
+.section {
+  border-block: 1px solid var(--color-grey);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin: 0;
+  padding-block: 2.5rem;
+  list-style: none;
+}
+
+.item {
+  color: var(--color-grey);
+}
+
+.logo {
+  width: auto;
+  height: 2rem;
+}

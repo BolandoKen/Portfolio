@@ -1,0 +1,137 @@
+export const categories = [
+  "Case Study",
+  "Branding & Identity",
+  "Graphic Design",
+  "Technical Exploration",
+] as const;
+
+export type ProjectCategory = (typeof categories)[number];
+
+export type CaseStudySection = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  summary: string;
+  sections?: CaseStudySection[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "badian-circuit-map",
+    title: "Badian Circuit Map",
+    category: "Case Study",
+    summary: "Case study coming next.",
+  },
+  {
+    slug: "registar-odr",
+    title: "Registar-ODR",
+    category: "Case Study",
+    summary: "Case study coming next.",
+  },
+  {
+    slug: "orderoo",
+    title: "Orderoo",
+    category: "Case Study",
+    summary: "Case study coming next.",
+  },
+  {
+    slug: "virtual-tours",
+    title: "Virtual Tours",
+    category: "Case Study",
+    summary:
+      "A website redesign focused on a more immersive and refined digital experience.",
+    sections: [
+      {
+        id: "overview",
+        eyebrow: "Overview",
+        title: "About Virtual Tours",
+        body: "Virtual Tours is a Philippine-based company specializing in immersive, interactive virtual tours for real estate properties. Since 2019, as a Google Street View–Trusted Photographer, the company has helped businesses make their spaces accessible through digital experiences.",
+      },
+      {
+        id: "challenge",
+        eyebrow: "The Challenge",
+        title: "An immersive service, a static experience.",
+        body: "The existing website no longer reflected the company's direction. Its outdated content, inconsistent visuals, and rigid layouts failed to communicate the premium and immersive nature of its services. The challenge was to create a more cohesive visual experience while introducing the movement and interactivity expected from a company built around virtual exploration.",
+      },
+      {
+        id: "direction",
+        eyebrow: "Design Direction",
+        title: "Balancing luxury with immersion.",
+        body: "The visual direction combined minimalism, refined layouts, and immersive imagery to better reflect the company's services. I focused on creating a cohesive visual language through intentional typography, stronger content hierarchy, and layered compositions.",
+      },
+      {
+        id: "redesign",
+        eyebrow: "The Redesign",
+        title: "A cohesive experience across every page.",
+        body: "The redesign retained the website's core structure while reworking its visual presentation and overall experience. Each page was designed to feel more cohesive, with clearer content hierarchy, refined layouts, and a consistent visual language across Home, About, Services, and Contact.",
+      },
+      {
+        id: "interaction",
+        eyebrow: "Interaction Design",
+        title: "Bringing depth and movement to the interface.",
+        body: "The hero sections feature a mouse-responsive parallax effect, where background, text, and foreground layers move at different speeds. Combined with animated backgrounds, adaptive navigation, and hover interactions, these details bring more depth and responsiveness to the interface.",
+      },
+      {
+        id: "development",
+        eyebrow: "Development",
+        title: "From design to development.",
+        body: "With the approved Figma designs as a reference, I independently developed the website using Next.js and custom CSS. Framer Motion brought the interactive elements to life. The work covered page layouts, animations, navigation behaviors, and reusable interface elements.",
+      },
+      {
+        id: "final",
+        eyebrow: "Final Experience",
+        title: "A new digital presence.",
+        body: "The redesigned website was deployed through Netlify and made publicly accessible. It brought together a more cohesive visual identity, refined layouts, and interactive elements to better represent the company's services.",
+      },
+      {
+        id: "reflection",
+        eyebrow: "Reflection",
+        title: "Exploring beyond the familiar.",
+        body: "Working on Virtual Tours pushed me to explore interaction techniques I hadn't implemented before, particularly layered parallax and motion-driven interfaces. Completing the project within two weeks strengthened my ability to translate visual concepts into functional experiences. One area I'd revisit is the mobile experience, which wasn't completed within the original timeline.",
+      },
+    ],
+  },
+  {
+    slug: "simple-student-request-system",
+    title: "Simple Student Request System",
+    category: "Branding & Identity",
+    summary: "Project page coming next.",
+  },
+  {
+    slug: "mx-ccs-branding",
+    title: "Mx. CCS Branding",
+    category: "Graphic Design",
+    summary: "Project page coming next.",
+  },
+  {
+    slug: "phoenix-quest-teaser",
+    title: "Phoenix Quest Teaser",
+    category: "Graphic Design",
+    summary: "Project page coming next.",
+  },
+  {
+    slug: "poblikasan-2026",
+    title: "Poblikasan 2026 Branding",
+    category: "Graphic Design",
+    summary: "Project page coming next.",
+  },
+  {
+    slug: "ste-higayon-merch",
+    title: "STE Higayon Merch",
+    category: "Graphic Design",
+    summary: "Project page coming next.",
+  },
+  {
+    slug: "mobile-ui-classification",
+    title: "Mobile UI Classification",
+    category: "Technical Exploration",
+    summary: "Project page coming next.",
+  },
+];

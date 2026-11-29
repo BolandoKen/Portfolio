@@ -1,0 +1,38 @@
+.section {
+  scroll-margin-top: 6rem;
+  padding-block: 6rem;
+}
+
+.grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.eyebrow,
+.body {
+  margin: 0;
+  color: var(--color-grey);
+}
+
+.title,
+.heading {
+  margin: 0.75rem 0 0;
+}
+
+.body {
+  margin-top: 0.75rem;
+  max-width: 28rem;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    align-items: start;
+  }
+}

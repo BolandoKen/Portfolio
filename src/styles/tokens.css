@@ -1,0 +1,39 @@
+:root {
+  /* Primitive brand colors. Values match the Figma Color collection. */
+  --color-offwhite: #f7f7f7;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-grey: #8e8e93;
+  /* Branding/drop-shadow is color and opacity only. */
+  --color-drop-shadow: rgb(54 53 53 / 16%);
+
+  /* Semantic colors. */
+  --color-text-primary: var(--color-black);
+
+  /*
+    Families resolve to the self-hosted faces registered in the root layout.
+    Body, Body Small, and Caption use the secondary family. Every other style uses primary.
+  */
+  --font-primary: var(--font-primary-family), sans-serif;
+  --font-secondary: var(--font-secondary-family), sans-serif;
+
+  --size-hero: 64px;
+  --size-display: 32px;
+  --size-h1: 24px;
+  --size-h2: 20px;
+  --size-body: 16px;
+  --size-body-small: 14px;
+  --size-label: 16px;
+  --size-caption: 12px;
+
+  --weight-hero: 800;
+  --weight-display: 700;
+  --weight-h1: 700;
+  --weight-h2: 600;
+  --weight-body: 400;
+  --weight-body-small: 400;
+  --weight-label: 500;
+  --weight-caption: 500;
+
+  --space-inline: clamp(1.5rem, 4vw, 4rem);
+}

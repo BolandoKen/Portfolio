@@ -1,0 +1,61 @@
+/*
+  Style names are independent of the HTML heading level.
+  Figma line height is Auto. `normal` is the CSS equivalent used here.
+  There is one typography mode in Figma, so these desktop sizes apply at every viewport.
+*/
+
+.hero,
+.display,
+.h1,
+.h2,
+.label {
+  font-family: var(--font-primary);
+  line-height: normal;
+}
+
+.body,
+.body-small,
+.caption {
+  font-family: var(--font-secondary);
+  line-height: normal;
+}
+
+.hero {
+  font-size: var(--size-hero);
+  font-weight: var(--weight-hero);
+}
+
+.display {
+  font-size: var(--size-display);
+  font-weight: var(--weight-display);
+}
+
+.h1 {
+  font-size: var(--size-h1);
+  font-weight: var(--weight-h1);
+}
+
+.h2 {
+  font-size: var(--size-h2);
+  font-weight: var(--weight-h2);
+}
+
+.body {
+  font-size: var(--size-body);
+  font-weight: var(--weight-body);
+}
+
+.body-small {
+  font-size: var(--size-body-small);
+  font-weight: var(--weight-body-small);
+}
+
+.label {
+  font-size: var(--size-label);
+  font-weight: var(--weight-label);
+}
+
+.caption {
+  font-size: var(--size-caption);
+  font-weight: var(--weight-caption);
+}

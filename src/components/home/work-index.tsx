@@ -1,23 +1,29 @@
 import Link from "next/link";
-import { categories, projectsByCategory } from "@/lib/projects";
+import { categories } from "@/data/projects";
+import { projectsByCategory } from "@/lib/projects";
+import layout from "@/styles/layout.module.css";
+import styles from "./work-index.module.css";
 
 export function WorkIndex() {
   return (
-    <section id="work" className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 pb-24">
-      <div className="grid gap-12 md:grid-cols-[16rem_1fr]">
-        <aside className="md:sticky md:top-24 md:self-start">
+    <section id="work" className={`${layout.section} ${styles.section}`}>
+      <div className={`${layout.container} ${styles.layout}`}>
+        <aside className={styles.sidebar}>
           {categories.map((category) => (
-            <div key={category} className="mb-8">
-              <h2 className="text-sm font-medium">{category}</h2>
-              <ul className="mt-3 space-y-2 text-sm text-muted">
+            <div key={category} className={styles.group}>
+              <h2 className="label">{category}</h2>
+              <ul className={styles.list}>
                 {projectsByCategory(category).map((project) => (
                   <li key={project.slug}>
                     {project.sections ? (
-                      <Link href={`/projects/${project.slug}`} className="hover:text-foreground">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className={`body-small ${styles.link}`}
+                      >
                         {project.title}
                       </Link>
                     ) : (
-                      project.title
+                      <span className={`body-small ${styles.muted}`}>{project.title}</span>
                     )}
                   </li>
                 ))}
@@ -25,13 +31,13 @@ export function WorkIndex() {
             </div>
           ))}
         </aside>
-        <div className="flex flex-col gap-6">
+        <div className={styles.cards}>
           {projectsByCategory("Case Study").map((project) => {
             const card = (
-              <article className="rounded-3xl border border-line bg-card p-8">
-                <p className="text-xs tracking-wide text-muted uppercase">{project.category}</p>
-                <h3 className="mt-3 text-2xl font-medium tracking-tight">{project.title}</h3>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-muted">{project.summary}</p>
+              <article className={styles.card}>
+                <p className={`body-small ${styles.muted}`}>{project.category}</p>
+                <h3 className={`h1 ${styles.cardTitle}`}>{project.title}</h3>
+                <p className={`body-small ${styles.summary}`}>{project.summary}</p>
               </article>
             );
 
@@ -40,7 +46,7 @@ export function WorkIndex() {
             }
 
             return (
-              <Link key={project.slug} href={`/projects/${project.slug}`} className="block">
+              <Link key={project.slug} href={`/projects/${project.slug}`} className={styles.cardLink}>
                 {card}
               </Link>
             );

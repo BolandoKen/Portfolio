@@ -1,0 +1,24 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+
+.copy {
+  max-width: 48rem;
+}
+
+.tagline {
+  margin: 1.5rem 0 0;
+  color: var(--color-grey);
+}
+
+.portrait {
+  width: 100%;
+  max-width: 48rem;
+  height: auto;
+  border-radius: 1rem;
+  object-fit: cover;
+}
