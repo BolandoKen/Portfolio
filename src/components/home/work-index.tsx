@@ -18,12 +18,12 @@ export function WorkIndex() {
                     {project.sections ? (
                       <Link
                         href={`/projects/${project.slug}`}
-                        className={`body-small ${styles.link}`}
+                        className={`index-item ${styles.link}`}
                       >
                         {project.title}
                       </Link>
                     ) : (
-                      <span className={`body-small ${styles.muted}`}>{project.title}</span>
+                      <span className={`index-item ${styles.muted}`}>{project.title}</span>
                     )}
                   </li>
                 ))}

@@ -11,11 +11,18 @@ export const site = {
   portrait: withBasePath("/images/profile.png"),
 } as const;
 
-export const nav = [
-  { href: "/#about", label: "About" },
+export type NavItem = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
+export const nav: readonly NavItem[] = [
+  { href: "/", label: "Kin Bolando" },
   { href: "/#work", label: "Work" },
-  { href: "/#contact", label: "Contact" },
-] as const;
+  { href: "https://www.linkedin.com/in/jan-atkinson-bolando-466bb92ba/", label: "LinkedIn", external: true },
+  { href: "/#contact", label: "Get In Touch" },
+];
 
 export const logos = [
   { name: "Mata Technologies", src: null },

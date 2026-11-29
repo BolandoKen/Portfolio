@@ -5,6 +5,7 @@
 }
 
 .sidebar {
+  display: none;
   align-self: start;
 }
 
@@ -71,6 +72,7 @@
   }
 
   .sidebar {
+    display: block;
     position: sticky;
     top: 6rem;
   }

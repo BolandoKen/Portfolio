@@ -8,11 +8,13 @@
 .display,
 .h1,
 .h2,
-.label {
+.label,
+.index-item {
   font-family: var(--font-primary);
   line-height: normal;
 }
 
+.tagline,
 .body,
 .body-small,
 .caption {
@@ -28,6 +30,11 @@
 .display {
   font-size: var(--size-display);
   font-weight: var(--weight-display);
+}
+
+.tagline {
+  font-size: var(--size-tagline);
+  font-weight: var(--weight-tagline);
 }
 
 .h1 {
@@ -53,6 +60,11 @@
 .label {
   font-size: var(--size-label);
   font-weight: var(--weight-label);
+}
+
+.index-item {
+  font-size: var(--size-index-item);
+  font-weight: var(--weight-index-item);
 }
 
 .caption {

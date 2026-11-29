@@ -11,7 +11,7 @@ export function Hero() {
           <h1 className="hero">
             {site.name} is a {site.role}
           </h1>
-          <p className={`body ${styles.tagline}`}>{site.tagline}</p>
+          <p className={`tagline ${styles.tagline}`}>{site.tagline}</p>
         </div>
         <Image
           src={site.portrait}

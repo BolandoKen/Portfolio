@@ -17,22 +17,26 @@
   --font-primary: var(--font-primary-family), sans-serif;
   --font-secondary: var(--font-secondary-family), sans-serif;
 
-  --size-hero: 64px;
-  --size-display: 32px;
-  --size-h1: 24px;
-  --size-h2: 20px;
-  --size-body: 16px;
-  --size-body-small: 14px;
-  --size-label: 16px;
+  --size-hero: clamp(2rem, 5vw, 4.5rem);
+  --size-display: clamp(2rem, 2.5vw, 2.5rem);
+  --size-tagline: clamp(1.25rem, 2.65vw, 2.25rem);
+  --size-h1: clamp(1.5rem, 1.875vw, 1.875rem);
+  --size-h2: clamp(1.25rem, 1.5625vw, 1.5rem);
+  --size-body: clamp(1rem, 1.25vw, 1.125rem);
+  --size-body-small: clamp(0.875rem, 1.1vw, 1rem);
+  --size-label: clamp(1rem, 1.25vw, 1.125rem);
+  --size-index-item: clamp(0.875rem, 1.1vw, 1rem);
   --size-caption: 12px;
 
   --weight-hero: 800;
   --weight-display: 700;
+  --weight-tagline: 500;
   --weight-h1: 700;
   --weight-h2: 600;
   --weight-body: 400;
   --weight-body-small: 400;
   --weight-label: 500;
+  --weight-index-item: 400;
   --weight-caption: 500;
 
   --space-inline: clamp(1.5rem, 4vw, 4rem);
