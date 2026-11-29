@@ -1,6 +1,19 @@
-Welcome to my portfolio website! This site is designed to showcase my skills and projects.
-The design is inspired by Apple’s clean and modern look, focusing on simplicity and ease of use.
+# Portfolio
 
-Features
-Elegant Design: Inspired by Apple, with a minimalist and modern style.
-Smooth Scrolling: For a seamless navigation experience.
+Next.js site for Jan Bolando. The previous static HTML site is in `legacy/`.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+```
+
+## Layout
+
+- `src/app` — routes. Home is `/`. Case studies live at `/projects/[slug]`.
+- `src/components` — header, home sections, and case study layout.
+- `src/lib` — site copy and the project list taken from the Figma file.
+- `public/images` — local images.
+
+Visual styling still follows a plain layout. The Figma file (Portfolio Version 2) is the target for the next pass.
