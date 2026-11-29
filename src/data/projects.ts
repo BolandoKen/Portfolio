@@ -12,6 +12,7 @@ export type CaseStudySection = {
   eyebrow: string;
   title: string;
   body: string;
+  mediaLabel?: string;
 };
 
 export type Project = {
@@ -71,24 +72,28 @@ export const projects: Project[] = [
         eyebrow: "The Redesign",
         title: "A cohesive experience across every page.",
         body: "The redesign retained the website's core structure while reworking its visual presentation and overall experience. Each page was designed to feel more cohesive, with clearer content hierarchy, refined layouts, and a consistent visual language across Home, About, Services, and Contact.",
+        mediaLabel: "Redesigned Pages Preview",
       },
       {
         id: "interaction",
         eyebrow: "Interaction Design",
         title: "Bringing depth and movement to the interface.",
         body: "The hero sections feature a mouse-responsive parallax effect, where background, text, and foreground layers move at different speeds. Combined with animated backgrounds, adaptive navigation, and hover interactions, these details bring more depth and responsiveness to the interface.",
+        mediaLabel: "Parallax & Interaction Preview",
       },
       {
         id: "development",
         eyebrow: "Development",
         title: "From design to development.",
         body: "With the approved Figma designs as a reference, I independently developed the website using Next.js and custom CSS. Framer Motion brought the interactive elements to life. The work covered page layouts, animations, navigation behaviors, and reusable interface elements.",
+        mediaLabel: "Tech Stack — Figma · Next.js · TypeScript · CSS3 · Framer Motion",
       },
       {
         id: "final",
         eyebrow: "Final Experience",
         title: "A new digital presence.",
         body: "The redesigned website was deployed through Netlify and made publicly accessible. It brought together a more cohesive visual identity, refined layouts, and interactive elements to better represent the company's services.",
+        mediaLabel: "Virtual Tours Laptop Mockup",
       },
       {
         id: "reflection",

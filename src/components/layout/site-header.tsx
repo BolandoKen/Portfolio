@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { nav } from "@/data/site";
 import layout from "@/styles/layout.module.css";
 import styles from "./site-header.module.css";
@@ -55,30 +56,11 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              {menuOpen ? (
-                <>
-                  <path d="M18 6L6 18" />
-                  <path d="M6 6l12 12" />
-                </>
-              ) : (
-                <>
-                  <path d="M4 6h16" />
-                  <path d="M4 12h16" />
-                  <path d="M4 18h16" />
-                </>
-              )}
-            </svg>
+            {menuOpen ? (
+              <XMarkIcon width={24} height={24} aria-hidden="true" />
+            ) : (
+              <Bars3Icon width={24} height={24} aria-hidden="true" />
+            )}
           </button>
 
           {menuOpen && (

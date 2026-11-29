@@ -1,24 +1,38 @@
 .inner {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   gap: 3rem;
-  padding-top: 6rem;
-  padding-bottom: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 0;
 }
 
 .copy {
-  max-width: 48rem;
+  max-width: 57.25rem;
+}
+
+.copy h1 {
+  margin: 0;
 }
 
 .tagline {
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
   color: var(--color-grey);
 }
 
 .portrait {
   width: 100%;
-  max-width: 48rem;
+  max-width: 49.5rem;
   height: auto;
-  border-radius: 1rem;
+  border-radius: 0;
   object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    align-items: center;
+    text-align: center;
+    padding-top: 5rem;
+  }
 }

@@ -9,6 +9,30 @@
   align-self: start;
 }
 
+.backLink,
+.mobileBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-grey);
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.backLink:hover,
+.mobileBackLink:hover {
+  color: var(--color-text-primary);
+}
+
+.backLink:hover svg,
+.mobileBackLink:hover svg {
+  transform: translateX(-3px);
+}
+
+.backLink svg,
+.mobileBackLink svg {
+  transition: transform 150ms ease;
+}
+
 .project {
   margin: 1.5rem 0 0;
   color: var(--color-grey);
@@ -28,6 +52,15 @@
   list-style: none;
 }
 
+.link {
+  display: inline-block;
+  border-left: 2px solid transparent;
+  transition:
+    color 150ms ease,
+    padding-left 150ms ease,
+    border-color 150ms ease;
+}
+
 .link,
 .eyebrow,
 .summary,
@@ -35,8 +68,14 @@
   color: var(--color-grey);
 }
 
-.link:hover {
+.link:hover,
+.active {
   color: var(--color-text-primary);
+}
+
+.active {
+  padding-left: 0.625rem;
+  border-left-color: var(--color-text-primary);
 }
 
 .content {
@@ -58,12 +97,27 @@
 }
 
 .block {
-  max-width: 42rem;
+  max-width: 49.5rem;
   scroll-margin-top: 6rem;
 }
 
 .blockTitle {
   margin: 0.75rem 0 0;
+}
+
+.mediaCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed color-mix(in srgb, var(--color-grey) 35%, transparent);
+  border-radius: 1.5rem;
+  background: var(--color-white);
+  color: var(--color-grey);
+  text-align: center;
 }
 
 @media (min-width: 48rem) {
@@ -75,5 +129,9 @@
     display: block;
     position: sticky;
     top: 6rem;
+  }
+
+  .mobileBackLink {
+    display: none;
   }
 }

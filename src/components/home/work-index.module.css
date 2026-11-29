@@ -32,17 +32,33 @@
 
 .muted,
 .link {
+  display: inline-block;
   color: var(--color-grey);
+  transition:
+    color 150ms ease,
+    padding-left 150ms ease,
+    border-color 150ms ease;
+  border-left: 2px solid transparent;
 }
 
-.link:hover {
+.link:hover,
+.active {
   color: var(--color-text-primary);
+}
+
+.active {
+  padding-left: 0.625rem;
+  border-left-color: var(--color-text-primary);
+}
+
+.cardAnchor {
+  scroll-margin-top: 6rem;
 }
 
 .cards {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .cardLink {
@@ -50,20 +66,88 @@
 }
 
 .card {
-  border: 1px solid var(--color-grey);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-grey) 22%, transparent);
   border-radius: 1.5rem;
   background: var(--color-white);
-  padding: 2rem;
+  padding: 1.75rem 1.5rem;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader > .muted {
+  margin: 0;
 }
 
 .cardTitle {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
 }
 
 .summary {
   max-width: 36rem;
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--color-grey);
+}
+
+.mockupSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed color-mix(in srgb, var(--color-grey) 35%, transparent);
+  border-radius: 1rem;
+  background: var(--color-offwhite);
+  color: var(--color-grey);
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: center;
+}
+
+.cardButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border: 2px solid var(--color-white);
+  border-radius: 100px;
+  background: var(--color-offwhite);
+  color: var(--color-text-primary);
+  box-shadow: 0 10px 18px 0 var(--color-drop-shadow);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.cardArrow {
+  transition: transform 220ms ease;
+}
+
+.cardLink:hover .card {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-grey) 40%, transparent);
+  box-shadow: 0 20px 26px 0 var(--color-drop-shadow);
+}
+
+.cardLink:hover .cardButton {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.cardLink:hover .cardArrow {
+  transform: translateX(4px);
 }
 
 @media (min-width: 48rem) {
@@ -75,5 +159,14 @@
     display: block;
     position: sticky;
     top: 6rem;
+  }
+
+  .card {
+    padding: 2.75rem;
+    gap: 2rem;
+  }
+
+  .cardFooter {
+    justify-content: flex-start;
   }
 }

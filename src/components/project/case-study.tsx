@@ -1,31 +1,48 @@
+"use client";
+
 import Link from "next/link";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import type { Project } from "@/data/projects";
+import { useActiveSection } from "@/lib/use-active-section";
 import layout from "@/styles/layout.module.css";
 import styles from "./case-study.module.css";
 
 export function CaseStudy({ project }: { project: Project }) {
   const sections = project.sections ?? [];
+  const activeSection = useActiveSection(sections.map((s) => s.id));
 
   return (
     <article className={layout.section}>
       <div className={`${layout.container} ${styles.layout}`}>
         <aside className={styles.sidebar}>
-          <Link href="/#work" className={`body-small ${styles.link}`}>
-            Back
+          <Link href="/#work" className={`body-small ${styles.backLink}`}>
+            <ArrowLeftIcon width={18} height={18} aria-hidden="true" />
+            <span>Back</span>
           </Link>
           <p className={`caption ${styles.project}`}>{project.title}</p>
           <h1 className={`label ${styles.overview}`}>Project overview</h1>
           <ul className={styles.list}>
-            {sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className={`body-small ${styles.link}`}>
-                  {section.eyebrow}
-                </a>
-              </li>
-            ))}
+            {sections.map((section) => {
+              const isActive = activeSection === section.id;
+              return (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`body-small ${styles.link} ${isActive ? styles.active : ""}`}
+                  >
+                    {section.eyebrow}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </aside>
         <div className={styles.content}>
+          <Link href="/#work" className={`body-small ${styles.mobileBackLink}`}>
+            <ArrowLeftIcon width={18} height={18} aria-hidden="true" />
+            <span>Back to Work</span>
+          </Link>
           <header>
             <p className={`body-small ${styles.eyebrow}`}>{project.category}</p>
             <h2 className={`hero ${styles.headline}`}>
@@ -38,6 +55,11 @@ export function CaseStudy({ project }: { project: Project }) {
               <p className={`body-small ${styles.eyebrow}`}>{section.eyebrow}</p>
               <h3 className={`h1 ${styles.blockTitle}`}>{section.title}</h3>
               <p className={`body-small ${styles.copy}`}>{section.body}</p>
+              {section.mediaLabel && (
+                <div className={styles.mediaCard} aria-hidden="true">
+                  <span className="caption">{section.mediaLabel}</span>
+                </div>
+              )}
             </section>
           ))}
         </div>
